@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8edf5">
+  <meta name="description" content="A soft, heartfelt little apology, made especially for you.">
+  <title>I'm Sorry! ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #594c63;
+      --muted: #8b7e93;
+      --pink: #dba5bd;
+      --pink-dark: #9d668c;
+      --lavender: #c8b6df;
+      --cream: #fffdfb;
+      --card-border: rgba(255, 255, 255, 0.9);
+      --shadow: 0 25px 65px rgba(102, 77, 119, 0.14);
+      --soft-shadow: 0 12px 28px rgba(102, 77, 119, 0.1);
+      --script: "Dancing Script", cursive;
+      --body: "Nunito", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body { 
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: var(--body);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.85), transparent 27%),
+        linear-gradient(130deg, #fff1f5 0%, #f5edfb 45%, #eaf7f4 100%);
+      background-size: 160% 160%;
+      animation: backgroundShift 16s ease-in-out infinite alternate;
+    } 
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image: radial-gradient(rgba(128, 99, 143, 0.16) 0.7px, transparent 0.7px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(157, 102, 140, 0.35);
+      outline-offset: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(4px);
+      opacity: 0.5;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .blob.one {
+      width: 270px;
+      height: 270px;
+      left: -90px;
+      top: 16%;
+      background: rgba(246, 190, 211, 0.34);
+    }
+
+    .blob.two {
+      width: 330px;
+      height: 330px;
+      right: -130px;
+      top: 5%;
+      background: rgba(195, 177, 226, 0.32);
+      animation-delay: -4s;
+    }
+
+    .blob.three {
+      width: 250px;
+      height: 250px;
+      right: 12%;
+      bottom: -120px;
+      background: rgba(176, 222, 210, 0.3);
+      animation-delay: -8s;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: rgba(169, 127, 163, 0.38);
+      font-size: 20px;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .sparkle.s1 { left: 10%; top: 18%; }
+    .sparkle.s2 { right: 12%; top: 42%; animation-delay: -1s; }
+    .sparkle.s3 { left: 16%; bottom: 14%; animation-delay: -2s; }
+
+    .app {
+      width: min(920px, 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 20px clamp(16px, 4vw, 34px) 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #806d89;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-heart {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      color: #ad7598;
+      font-size: 1.25rem;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 5px 15px rgba(113, 81, 122, 0.1), inset 0 1px 0 white;
+    }
+
+    .music-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      color: #796783;
+      background: rgba(255, 255, 255, 0.64);
+      box-shadow: 0 6px 18px rgba(105, 80, 116, 0.08);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .music-icon {
+      color: #ae759c;
+      font-size: 1.1rem;
+    }
+
+    .music-toggle[aria-pressed="true"] .music-icon {
+      animation: musicBounce 0.8s ease-in-out infinite alternate;
+    }
+
+    .music-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 36px;
+      margin-top: 8px;
+    }
+
+    .progress-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(137, 110, 150, 0.23);
+      cursor: pointer;
+      transition: width 0.35s ease, background 0.35s ease, transform 0.2s ease;
+    }
+
+    .progress-dot:hover {
+      transform: scale(1.18);
+    }
+
+    .progress-dot.is-current {
+      width: 32px;
+      background: linear-gradient(90deg, #d49bb7, #b59acc);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .screen {
+      display: none;
+      min-height: calc(100dvh - 145px);
+      place-items: center;
+      padding: 14px 0 24px;
+    }
+
+    .screen.active {
+      display: grid;
+      animation: screenIn 0.55s ease both;
+    }
+
+    .clay-card {
+      width: 100%;
+      border: 1px solid var(--card-border);
+      border-radius: 36px;
+      background: rgba(255, 253, 252, 0.89);
+      box-shadow:
+        var(--shadow),
+        inset 0 2px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -7px 15px rgba(133, 100, 145, 0.045);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      max-width: 620px;
+      padding: clamp(24px, 5vw, 42px) clamp(22px, 6vw, 52px) 32px;
+      text-align: center;
+    }
+
+    .screen.active .hero-card,
+    .screen.active .notes-card {
+      animation: cardRise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: #9a708e;
+      background: #fbeaf1;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .art-tile {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(290px, 80vw);
+      height: 235px;
+      margin: 18px auto 4px;
+      border-radius: 46% 54% 53% 47% / 52% 43% 57% 48%;
+      background: linear-gradient(145deg, #fbe5ef, #eee7f8);
+      box-shadow:
+        inset 0 3px 5px rgba(255, 255, 255, 0.85),
+        inset 0 -8px 18px rgba(139, 101, 151, 0.06),
+        0 15px 30px rgba(142, 105, 150, 0.09);
+    }
+
+    .cat-tile {
+      width: min(275px, 78vw);
+      height: 220px;
+      background: linear-gradient(145deg, #eee8f8, #e4f3f1);
+    }
+
+    .art-tile svg {
+      position: relative;
+      z-index: 1;
+      width: 94%;
+      height: 94%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 8px rgba(94, 72, 106, 0.09));
+    }
+
+    .screen.active .art-tile svg {
+      animation: gentleBob 4s ease-in-out infinite;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2 {
+      color: var(--ink);
+      letter-spacing: -0.035em;
+    }
+
+    h1 {
+      margin: 17px 0 9px;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      line-height: 1.12;
+    }
+
+    h1 span {
+      color: #b4759b;
+      font-family: var(--script);
+      font-size: 1.28em;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 16px 0 10px;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    h1:focus,
+    h2:focus {
+      outline: none;
+    }
+
+    .hero-copy {
+      max-width: 440px;
+      margin: 0 auto 23px;
+      color: var(--muted);
+      font-size: 0.99rem;
+      line-height: 1.75;
+    }
+
+    .microcopy {
+      margin: 17px 0 0;
+      color: #a092a7;
+      font-size: 0.75rem;
+    }
+
+    .feeling-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 auto 22px;
+      padding: 8px 14px;
+      border: 1px solid #eee4f1;
+      border-radius: 999px;
+      color: #817087;
+      background: #faf6fb;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 17px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #bd82a6, #a382bd);
+      box-shadow: 0 6px 0 #8e688f, 0 13px 25px rgba(150, 99, 140, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #8e688f, 0 16px 28px rgba(150, 99, 140, 0.23);
+    }
+
+    .btn-primary:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #8e688f, 0 6px 14px rgba(150, 99, 140, 0.16);
+    }
+
+    .btn-secondary {
+      color: #806b88;
+      border: 1px solid #eee4ef;
+      background: #faf7fb;
+      box-shadow: 0 4px 0 #e9dfe9;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: white;
+    }
+
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #e9dfe9;
+    }
+
+    .btn-arrow {
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Screen three: sliding apology notes */
+
+    .notes-card {
+      max-width: 760px;
+      padding: clamp(25px, 5vw, 42px);
+      text-align: center;
+    }
+
+    .notes-card > p {
+      margin-bottom: 25px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .notes-stack {
+      display: grid;
+      gap: 18px;
+      margin: 26px 0 20px;
+    }
+
+    .apology-note {
+      position: relative;
+      width: 100%;
+      min-height: 96px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow:
+        0 7px 0 rgba(130, 100, 142, 0.08),
+        0 14px 24px rgba(108, 82, 122, 0.08),
+        inset 0 1px 0 white;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .apology-note:hover {
+      transform: translateY(-2px);
+    }
+
+    .apology-note:active {
+      transform: translateY(3px);
+    }
+
+    .note-message {
+      display: flex;
+      min-height: 96px;
+      padding: 17px 32px;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: inherit;
+      background: rgba(255, 255, 255, 0.96);
+      opacity: 0.35;
+      transform: translateX(-12px);
+      transition: opacity 0.45s ease 0.15s, transform 0.55s ease 0.12s;
+    }
+
+    .note-message strong {
+      margin-bottom: 3px;
+      color: #6f586f;
+      font-size: 0.99rem;
+    }
+
+    .note-message small {
+      color: #8f7f94;
+      font-size: 0.79rem;
+      line-height: 1.45;
+    }
+
+    .note-cover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 16px 27px;
+      border-radius: inherit;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.58);
+      transform: translateX(0);
+      transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+
+    .note-pink .note-cover {
+      background: linear-gradient(120deg, #f8dce7, #f1c6d8);
+    }
+
+    .note-lavender .note-cover {
+      background: linear-gradient(120deg, #e9def5, #d8c7e9);
+    }
+
+    .note-mint .note-cover {
+      background: linear-gradient(120deg, #dcefe9, #c6e2dc);
+    }
+
+    .cover-number {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #82647c;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 0.74rem;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .cover-title {
+      color: #6f566b;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .cover-hint {
+      margin-left: auto;
+      color: rgba(94, 72, 91, 0.64);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cover-hint b {
+      margin-left: 4px;
+      font-size: 1rem;
+    }
+
+    .apology-note.is-open .note-cover {
+      transform: translateX(105%);
+    }
+
+    .apology-note.is-open .note-message {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .note-status {
+      min-height: 22px;
+      margin: 0 0 22px !important;
+      color: #a088a0 !important;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Screen four: unfolding letter */
+
+    .screen-four {
+      width: 100%;
+      max-width: 790px;
+      margin: auto;
+      padding-top: 4px;
+      text-align: center;
+    }
+
+    .letter-heading h2 {
+      margin-bottom: 7px;
+    }
+
+    .letter-heading > p {
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cat-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 102px;
+      padding: 0 clamp(12px, 5vw, 50px);
+      margin-bottom: -13px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .mini-cat {
+      width: 122px;
+      height: 102px;
+      overflow: visible;
+      filter: drop-shadow(0 7px 5px rgba(96, 71, 106, 0.09));
+    }
+
+    .mini-cat.right {
+      transform: scaleX(-1);
+    }
+
+    .mini-cat.right .mini-fur {
+      fill: #eee7f6;
+    }
+
+    .between-heart {
+      align-self: center;
+      color: #d9a0b9;
+      font-family: var(--script);
+      font-size: 2rem;
+      animation: heartBeat 1.8s ease-in-out infinite;
+    }
+
+    .unfold-btn {
+      margin: 0 auto 18px;
+    }
+
+    .letter-card {
+      position: relative;
+      max-width: 740px;
+      max-height: 0;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 30px;
+      opacity: 0;
+      transform: translateY(-20px) scale(0.96);
+      transform-origin: top center;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(250, 223, 234, 0.2), transparent 25%),
+        #fffdfb;
+      transition:
+        max-height 1.05s cubic-bezier(0.2, 0.75, 0.2, 1),
+        opacity 0.55s ease,
+        transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .letter-card.is-open {
+      max-height: 1400px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-inner {
+      position: relative;
+      z-index: 1;
+      padding: 55px 68px 46px;
+    }
+
+    .letter-dear {
+      margin-bottom: 3px;
+      color: #8a748e;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .letter-inner h3 {
+      margin: 0 0 14px;
+      color: #b8759a;
+      font-family: var(--script);
+      font-size: clamp(3.5rem, 9vw, 4.7rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .letter-copy {
+      color: #756579;
+      font-size: 0.94rem;
+      line-height: 1.85;
+      text-align: left;
+    }
+
+    .letter-copy:last-of-type {
+      margin-bottom: 22px;
+    }
+
+    .letter-signoff {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      color: #948196;
+      font-size: 0.8rem;
+    }
+
+    .letter-signoff strong {
+      color: #ad7997;
+      font-family: var(--script);
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .floral {
+      position: absolute;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      pointer-events: none;
+    }
+
+    .floral.tl { left: 4px; top: 4px; }
+    .floral.tr { right: 4px; top: 4px; transform: rotate(90deg); }
+    .floral.br { right: 4px; bottom: 4px; transform: rotate(180deg); }
+    .floral.bl { left: 4px; bottom: 4px; transform: rotate(270deg); }
+
+    .letter-actions {
+      margin-top: 24px;
+    }
+
+    .start-over {
+      display: block;
+      margin: 18px auto 0;
+      padding: 5px;
+      border: 0;
+      color: #96849b;
+      background: transparent;
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(150, 132, 155, 0.35);
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding-top: 4px;
+      color: rgba(110, 89, 119, 0.58);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 120;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      color: #725e78;
+      background: rgba(255, 252, 253, 0.94);
+      box-shadow: 0 15px 35px rgba(90, 65, 103, 0.17);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 18px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .heart-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .heart-particle {
+      position: fixed;
+      color: #d58fae;
+      font-family: var(--body);
+      line-height: 1;
+      text-shadow: 0 3px 8px rgba(141, 85, 121, 0.15);
+      animation: heartBurst 1.35s ease-out forwards;
+    }
+
+    @keyframes backgroundShift {
+      from { background-position: 0% 20%; }
+      to { background-position: 100% 80%; }
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(25px, -30px, 0) scale(1.08); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0); }
+      50% { opacity: 0.8; transform: scale(1.2) rotate(20deg); }
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+      50% { transform: translateY(-7px) rotate(0.5deg); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+    }
+
+    @keyframes musicBounce {
+      from { transform: translateY(2px) rotate(-8deg); }
+      to { transform: translateY(-2px) rotate(8deg); }
+    }
+
+    @keyframes heartBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+      }
+      18% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform:
+          translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+          scale(1.15)
+          rotate(var(--rotation));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app {
+        padding-top: 14px;
+      }
+
+      .brand {
+        font-size: 0.68rem;
+        letter-spacing: 0.07em;
+      }
+
+      .brand-heart {
+        width: 29px;
+        height: 29px;
+      }
+
+      .music-toggle {
+        padding: 7px 11px;
+      }
+
+      .music-label {
+        font-size: 0.7rem;
+      }
+
+      .screen {
+        min-height: calc(100dvh - 132px);
+        padding-top: 9px;
+      }
+
+      .clay-card {
+        border-radius: 29px;
+      }
+
+      .hero-card {
+        padding-bottom: 27px;
+      }
+
+      .art-tile {
+        height: 205px;
+        margin-top: 15px;
+      }
+
+      .cat-tile {
+        height: 197px;
+      }
+
+      h1 span {
+        display: block;
+        margin-top: 2px;
+      }
+
+      .hero-copy {
+        font-size: 0.9rem;
+      }
+
+      .notes-card {
+        padding: 25px 18px 28px;
+      }
+
+      .notes-card > p {
+        margin-bottom: 18px;
+        font-size: 0.86rem;
+      }
+
+      .notes-stack {
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .apology-note,
+      .note-message {
+        min-height: 102px;
+      }
+
+      .note-cover {
+        gap: 10px;
+        padding: 15px 18px;
+      }
+
+      .cover-number {
+        width: 35px;
+        height: 35px;
+        font-size: 0.66rem;
+      }
+
+      .cover-title {
+        font-size: 0.86rem;
+      }
+
+      .cover-hint {
+        font-size: 0;
+      }
+
+      .cover-hint b {
+        font-size: 1.15rem;
+      }
+
+      .note-message {
+        padding: 15px 24px;
+      }
+
+      .note-message strong {
+        font-size: 0.9rem;
+      }
+
+      .note-message small {
+        font-size: 0.73rem;
+      }
+
+      .cat-pair {
+        height: 86px;
+        padding: 0 7px;
+      }
+
+      .mini-cat {
+        width: 102px;
+        height: 86px;
+      }
+
+      .letter-inner {
+        padding: 52px 28px 37px;
+      }
+
+      .letter-copy {
+        font-size: 0.88rem;
+        line-height: 1.78;
+      }
+
+      .floral {
+        width: 72px;
+        height: 72px;
+      }
+
+      .letter-actions .btn {
+        padding-inline: 16px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .music-label {
+        display: none;
+      }
+
+      .music-toggle {
+        width: 40px;
+        justify-content: center;
+      }
+
+      .cover-title {
+        font-size: 0.79rem;
+      }
+
+      .note-message {
+        padding-inline: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">✦</span>
+  </div>
+
+  <!-- Reusable floral illustration -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <g id="floralCorner">
+        <path d="M5 77 Q18 45 64 9 M10 54 Q32 43 42 17 M20 48 Q18 29 29 18"
+              fill="none" stroke="#9db9a4" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M21 43 Q8 37 13 29 Q25 30 21 43 M36 31 Q45 37 51 28 Q44 20 36 31 M42 22 Q34 12 41 7 Q50 12 42 22"
+              fill="#bfd4bc"/>
+        <g fill="#edb7cb">
+          <ellipse cx="62" cy="8" rx="6" ry="10" transform="rotate(35 62 8)"/>
+          <ellipse cx="70" cy="14" rx="6" ry="10" transform="rotate(85 70 14)"/>
+          <ellipse cx="58" cy="19" rx="6" ry="10" transform="rotate(-25 58 19)"/>
+          <ellipse cx="54" cy="9" rx="6" ry="10" transform="rotate(-70 54 9)"/>
+        </g>
+        <circle cx="61" cy="13" r="4.5" fill="#d8ad72"/>
+        <g fill="#cdb8df">
+          <circle cx="27" cy="19" r="7"/>
+          <circle cx="20" cy="22" r="6"/>
+          <circle cx="29" cy="27" r="6"/>
+        </g>
+        <circle cx="25" cy="23" r="3" fill="#f4e5b8"/>
+        <circle cx="9" cy="67" r="3.5" fill="#e6a9bf"/>
+        <circle cx="15" cy="60" r="2.5" fill="#cbb4dc"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-heart" aria-hidden="true">♡</span>
+        <span>A little something for you</span>
+      </div>
+
+      <button class="music-toggle" id="musicToggle" type="button"
+              aria-pressed="false" aria-label="Turn background music on">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span class="music-label">Music off</span>
+      </button>
+    </header>
+
+    <nav class="progress" aria-label="Apology journey">
+      <button class="progress-dot is-current" type="button" data-go="0"
+              aria-label="Go to introduction" aria-current="step"></button>
+      <button class="progress-dot" type="button" data-go="1"
+              aria-label="Go to my acknowledgment"></button>
+      <button class="progress-dot" type="button" data-go="2"
+              aria-label="Go to three little truths"></button>
+      <button class="progress-dot" type="button" data-go="3"
+              aria-label="Go to my letter"></button>
+    </nav>
+
+    <main>
+      <!-- SCREEN 1: INTRO -->
+      <section class="screen active" data-screen="0" aria-labelledby="introTitle">
+        <article class="clay-card hero-card">
+          <span class="eyebrow">♡ A tiny apology, made with love</span>
+
+          <div class="art-tile">
+            <!-- Pouting chibi bunny -->
+            <svg viewBox="0 0 320 285" role="img"
+                 aria-label="A pouting white chibi bunny with pink cheeks">
+              <defs>
+                <linearGradient id="bunnyFur" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fffefd"/>
+                  <stop offset="1" stop-color="#eee8f2"/>
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="160" cy="258" rx="91" ry="13" fill="#bba7c2" opacity=".17"/>
+
+              <g stroke="#77697e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M122 112 C95 94 82 34 101 20 C123 4 143 74 137 108 Z"
+                      fill="url(#bunnyFur)"/>
+                <path d="M185 108 C181 69 202 7 224 22 C243 36 226 96 201 113 Z"
+                      fill="url(#bunnyFur)"/>
+                <ellipse cx="160" cy="217" rx="76" ry="45" fill="url(#bunnyFur)"/>
+                <path d="M76 157 C76 112 111 87 160 87 C209 87 244 112 244 157
+                         C244 202 208 225 160 225 C112 225 76 202 76 157 Z"
+                      fill="url(#bunnyFur)"/>
+              </g>
+
+              <path d="M111 88 C99 67 98 38 105 33 C116 29 128 72 127 91"
+                    fill="none" stroke="#efbfd0" stroke-width="12" stroke-linecap="round"/>
+              <path d="M194 91 C195 66 210 32 219 35 C227 42 214 76 203 92"
+                    fill="none" stroke="#efbfd0" stroke-width="12" stroke-linecap="round"/>
+
+              <path d="M105 139 Q121 130 134 139" fill="none"
+                    stroke="#77697e" stroke-width="4" stroke-linecap="round"/>
+              <path d="M186 139 Q200 130 215 139" fill="none"
+                    stroke="#77697e" stroke-width="4" stroke-linecap="round"/>
+
+              <ellipse cx="123" cy="158" rx="10" ry="13" fill="#62566c"/>
+              <ellipse cx="197" cy="158" rx="10" ry="13" fill="#62566c"/>
+              <circle cx="126" cy="154" r="3.2" fill="white"/>
+              <circle cx="200" cy="154" r="3.2" fill="white"/>
+
+              <ellipse cx="103" cy="181" rx="19" ry="9" fill="#f2bccd" opacity=".68"/>
+              <ellipse cx="217" cy="181" rx="19" ry="9" fill="#f2bccd" opacity=".68"/>
+
+              <path d="M155 176 Q160 180 165 176" fill="none"
+                    stroke="#a17c8d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M150 190 Q160 180 170 190" fill="none"
+                    stroke="#77697e" stroke-width="3.5" stroke-linecap="round"/>
+
+              <ellipse cx="110" cy="213" rx="28" ry="18"
+                       fill="#faf6fa" stroke="#77697e" stroke-width="3.2"/>
+              <ellipse cx="210" cy="213" rx="28" ry="18"
+                       fill="#faf6fa" stroke="#77697e" stroke-width="3.2"/>
+
+              <path d="M160 222 C151 210 133 215 137 228 C141 239 160 247 160 247
+                       C160 247 179 239 183 228 C187 215 169 210 160 222 Z"
+                    fill="#dda0ba"/>
+              <path d="M87 105 L91 115 L101 119 L91 123 L87 133 L83 123 L73 119 L83 115 Z"
+                    fill="#d6b8df" opacity=".8"/>
+              <circle cx="243" cy="97" r="5" fill="#e5b4c8" opacity=".8"/>
+            </svg>
+          </div>
+
+          <h1 id="introTitle" tabindex="-1">Hey <span>Badmash Pinku</span></h1>
+          <p class="hero-copy">
+            I made this little corner of the internet for you. No grand excuses,
+            no pressure—just a very sorry heart and a few things I need to say.
+          </p>
+
+          <button class="btn btn-primary" type="button" data-go="1">
+            Open my heart <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="microcopy">Take a soft breath. We’ll go slowly.</p>
+        </article>
+      </section>
+
+      <!-- SCREEN 2: ACKNOWLEDGMENT -->
+      <section class="screen" data-screen="1" aria-labelledby="hurtTitle" hidden>
+        <article class="clay-card hero-card">
+          <span class="eyebrow">Before anything else</span>
+
+          <div class="art-tile cat-tile">
+            <!-- Sad chibi cat -->
+            <svg viewBox="0 0 320 270" role="img"
+                 aria-label="A sad chibi cat with watery eyes and a small tear">
+              <ellipse cx="160" cy="244" rx="94" ry="13" fill="#a895b4" opacity=".16"/>
+
+              <path d="M90 220 C42 236 39 194 62 185 C77 179 84 192 74 202"
+                    fill="none" stroke="#776a7e" stroke-width="18" stroke-linecap="round"/>
+              <path d="M90 220 C42 236 39 194 62 185"
+                    fill="none" stroke="#f1ebf3" stroke-width="11" stroke-linecap="round"/>
+
+              <ellipse cx="160" cy="209" rx="77" ry="42"
+                       fill="#f7f3f8" stroke="#776a7e" stroke-width="3.4"/>
+
+              <path d="M74 127 L70 65 Q69 53 80 60 L119 84
+                       Q160 66 201 84 L240 60 Q251 53 250 66 L246 128
+                       C248 180 214 211 160 211 C106 211 72 180 74 127 Z"
+                    fill="#faf7fa" stroke="#776a7e" stroke-width="3.5"
+                    stroke-linejoin="round"/>
+
+              <path d="M79 72 L82 105 L108 88 Z" fill="#e9bfd0"/>
+              <path d="M241 72 L238 105 L212 88 Z" fill="#e9bfd0"/>
+
+              <path d="M160 77 Q187 73 207 87 Q193 108 169 105 Z"
+                    fill="#dcd1e6" opacity=".85"/>
+
+              <path d="M102 132 Q119 120 135 130" fill="none"
+                    stroke="#776a7e" stroke-width="3.7" stroke-linecap="round"/>
+              <path d="M185 130 Q201 120 218 132" fill="none"
+                    stroke="#776a7e" stroke-width="3.7" stroke-linecap="round"/>
+
+              <ellipse cx="121" cy="151" rx="13" ry="17" fill="#665a70"/>
+              <ellipse cx="199" cy="151" rx="13" ry="17" fill="#665a70"/>
+              <ellipse cx="121" cy="155" rx="8" ry="10" fill="#91b7cb" opacity=".7"/>
+              <ellipse cx="199" cy="155" rx="8" ry="10" fill="#91b7cb" opacity=".7"/>
+              <circle cx="125" cy="145" r="4.2" fill="white"/>
+              <circle cx="203" cy="145" r="4.2" fill="white"/>
+              <circle cx="117" cy="154" r="2.2" fill="white"/>
+              <circle cx="195" cy="154" r="2.2" fill="white"/>
+
+              <path d="M112 169 C106 181 106 190 113 193 C121 193 123 184 112 169 Z"
+                    fill="#9fd5e7" opacity=".9"/>
+              <path d="M205 169 C201 177 201 183 206 185 C212 184 212 177 205 169 Z"
+                    fill="#b6dfeb" opacity=".8"/>
+
+              <ellipse cx="99" cy="177" rx="18" ry="8" fill="#efb9cb" opacity=".58"/>
+              <ellipse cx="221" cy="177" rx="18" ry="8" fill="#efb9cb" opacity=".58"/>
+
+              <path d="M154 174 Q160 169 166 174 Q160 181 154 174 Z" fill="#bd8da2"/>
+              <path d="M150 190 Q160 181 170 190" fill="none"
+                    stroke="#776a7e" stroke-width="3.4" stroke-linecap="round"/>
+
+              <path d="M88 172 L55 165 M88 182 L54 185 M232 172 L265 165 M232 182 L266 185"
+                    fill="none" stroke="#9a8b9f" stroke-width="2.2" stroke-linecap="round"/>
+
+              <ellipse cx="120" cy="218" rx="31" ry="20"
+                       fill="#faf7fa" stroke="#776a7e" stroke-width="3.2"/>
+              <ellipse cx="200" cy="218" rx="31" ry="20"
+                       fill="#faf7fa" stroke="#776a7e" stroke-width="3.2"/>
+              <path d="M112 217 L112 224 M121 216 L121 224 M199 216 L199 224 M208 217 L208 224"
+                    stroke="#c2b3c4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <h2 id="hurtTitle" tabindex="-1">I know I hurt you...</h2>
+          <p class="hero-copy">
+            And I’m not here to excuse it or rush your feelings. I hate knowing
+            that something I said or did made your heart feel heavy.
+          </p>
+          <div class="feeling-pill">♡ Your feelings matter more than being right.</div>
+
+          <div class="button-row">
+            <button class="btn btn-secondary" type="button" data-go="0">Back</button>
+            <button class="btn btn-primary" type="button" data-go="2">
+              Hear me out <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCREEN 3: SLIDING NOTES -->
+      <section class="screen" data-screen="2" aria-labelledby="truthsTitle" hidden>
+        <article class="clay-card notes-card">
+          <span class="eyebrow">No hiding behind pretty words</span>
+          <h2 id="truthsTitle" tabindex="-1">Three little truths</h2>
+          <p>Tap each soft cover and let it slide away.</p>
+
+          <div class="notes-stack">
+            <button class="apology-note note-pink" type="button"
+                    data-note="0" aria-expanded="false"
+                    aria-label="Reveal: I messed up...">
+              <span class="note-message">
+                <strong>I messed up...</strong>
+                <small>And I’m truly sorry for the hurt my actions caused you.</small>
+              </span>
+              <span class="note-cover" aria-hidden="true">
+                <span class="cover-number">01</span>
+                <span class="cover-title">I messed up...</span>
+                <span class="cover-hint">tap to slide <b>→</b></span>
+              </span>
+            </button>
+
+            <button class="apology-note note-lavender" type="button"
+                    data-note="1" aria-expanded="false"
+                    aria-label="Reveal: I promise...">
+              <span class="note-message">
+                <strong>I promise...</strong>
+                <small>To listen more, speak gently, and show you I can do better.</small>
+              </span>
+              <span class="note-cover" aria-hidden="true">
+                <span class="cover-number">02</span>
+                <span class="cover-title">I promise...</span>
+                <span class="cover-hint">tap to slide <b>→</b></span>
+              </span>
+            </button>
+
+            <button class="apology-note note-mint" type="button"
+                    data-note="2" aria-expanded="false"
+                    aria-label="Reveal: Please forgive me...">
+              <span class="note-message">
+                <strong>Please forgive me...</strong>
+                <small>Take all the time you need. I’ll be here, with love and patience.</small>
+              </span>
+              <span class="note-cover" aria-hidden="true">
+                <span class="cover-number">03</span>
+                <span class="cover-title">Please forgive me...</span>
+                <span class="cover-hint">tap to slide <b>→</b></span>
+              </span>
+            </button>
+          </div>
+
+          <p class="note-status" id="noteStatus" aria-live="polite">0 of 3 little truths opened</p>
+
+          <div class="button-row">
+            <button class="btn btn-secondary" type="button" data-go="1">Back</button>
+            <button class="btn btn-primary" type="button" data-go="3">
+              One last thing <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCREEN 4: LETTER -->
+      <section class="screen" data-screen="3" aria-labelledby="heartTitle" hidden>
+        <div class="screen-four">
+          <div class="letter-heading">
+            <span class="eyebrow">Written with a brave, sorry heart</span>
+            <h2 id="heartTitle" tabindex="-1">From my heart...</h2>
+            <p>One last thing—and I mean every word.</p>
+          </div>
+
+          <div class="cat-pair" aria-hidden="true">
+            <svg class="mini-cat" viewBox="0 0 140 110">
+              <path d="M28 63 L25 25 L51 42 Q70 31 89 42 L115 25 L112 65
+                       Q112 91 70 92 Q28 91 28 63 Z"
+                    class="mini-fur" fill="#fff2e9"
+                    stroke="#7b6c7e" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M31 33 L34 52 L47 43 Z M109 33 L106 52 L93 43 Z" fill="#edbdc8"/>
+              <path d="M46 62 Q53 69 60 62 M80 62 Q87 69 94 62"
+                    fill="none" stroke="#716374" stroke-width="3" stroke-linecap="round"/>
+              <path d="M65 72 Q70 76 75 72" fill="none"
+                    stroke="#a7778a" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="43" cy="73" rx="10" ry="5" fill="#efb9c7" opacity=".7"/>
+              <ellipse cx="97" cy="73" rx="10" ry="5" fill="#efb9c7" opacity=".7"/>
+              <path d="M38 103 Q38 83 54 83 M102 103 Q102 83 86 83"
+                    fill="#fff8f2" stroke="#7b6c7e" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <span class="between-heart">♡</span>
+
+            <svg class="mini-cat right" viewBox="0 0 140 110">
+              <path d="M28 63 L25 25 L51 42 Q70 31 89 42 L115 25 L112 65
+                       Q112 91 70 92 Q28 91 28 63 Z"
+                    class="mini-fur" fill="#fff2e9"
+                    stroke="#7b6c7e" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M31 33 L34 52 L47 43 Z M109 33 L106 52 L93 43 Z" fill="#edbdc8"/>
+              <path d="M46 62 Q53 69 60 62 M80 62 Q87 69 94 62"
+                    fill="none" stroke="#716374" stroke-width="3" stroke-linecap="round"/>
+              <path d="M65 72 Q70 76 75 72" fill="none"
+                    stroke="#a7778a" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="43" cy="73" rx="10" ry="5" fill="#efb9c7" opacity=".7"/>
+              <ellipse cx="97" cy="73" rx="10" ry="5" fill="#efb9c7" opacity=".7"/>
+              <path d="M38 103 Q38 83 54 83 M102 103 Q102 83 86 83"
+                    fill="#f7f2fa" stroke="#7b6c7e" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <button class="btn btn-secondary unfold-btn" id="unfoldLetter" type="button">
+            Unfold my letter ♡
+          </button>
+
+          <article class="clay-card letter-card" id="letterCard" aria-hidden="true">
+            <svg class="floral tl" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#floralCorner"></use>
+            </svg>
+            <svg class="floral tr" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#floralCorner"></use>
+            </svg>
+            <svg class="floral br" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#floralCorner"></use>
+            </svg>
+            <svg class="floral bl" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#floralCorner"></use>
+            </svg>
+
+            <div class="letter-inner">
+              <p class="letter-dear">My dearest Badmash Pinku,</p>
+              <h3>I'm Sorry</h3>
+
+              <p class="letter-copy">
+                I’ve been thinking about the moment I hurt you, and I hate that my
+                words or actions made your beautiful heart feel heavy. You deserve
+                patience, honesty, and softness—especially from me.
+              </p>
+              <p class="letter-copy">
+                I’m not asking you to pretend everything is okay, and I don’t expect
+                an apology to erase the hurt. I only want you to know that I understand,
+                I’m truly sorry, and I’m ready to listen without excuses. Your feelings
+                matter more to me than being right. Whenever you’re ready, I’ll be here—
+                with gentler words, better actions, and all the patience you need.
+              </p>
+
+              <div class="letter-signoff">
+                <span>With all my heart,</span>
+                <strong>always yours ♡</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="button-row letter-actions">
+            <button class="btn btn-secondary" id="replayLetter" type="button">
+              Fold &amp; read again
+            </button>
+            <button class="btn btn-primary" id="hugButton" type="button">
+              Send a little hug ♡
+            </button>
+          </div>
+
+          <button class="start-over" id="startOver" type="button">
+            Start from the beginning
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>made softly, sincerely, and just for you</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
+
+  <!-- Replace this placeholder with your external background music URL. -->
+  <body>
+    +  <audio id="backgroundMusic" src="hello.mp3.mpeg" loop autoplay></audio>
+       <div class="ambient" aria-hidden="true">
+
+  <script>
+    (() => {
+      const screens = [...document.querySelectorAll(".screen")];
+      const dots = [...document.querySelectorAll(".progress-dot")];
+      const notes = [...document.querySelectorAll(".apology-note")];
+      const noteStatus = document.getElementById("noteStatus");
+      const letterCard = document.getElementById("letterCard");
+      const unfoldLetter = document.getElementById("unfoldLetter");
+      const replayLetter = document.getElementById("replayLetter");
+      const startOver = document.getElementById("startOver");
+      const hugButton = document.getElementById("hugButton");
+      const heartLayer = document.getElementById("heartLayer");
+      const toast = document.getElementById("toast");
+      const music = document.getElementById("backgroundMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const musicLabel = musicToggle.querySelector(".music-label");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      let currentScreen = 0;
+      let letterTimer;
+      let toastTimer;
+      const openedNotes = new Set();
+
+      music.volume = 0.35;
+
+      function goToScreen(index, moveFocus = true) {
+        if (!Number.isInteger(index) || index < 0 || index >= screens.length) return;
+        if (index === currentScreen && screens[index].classList.contains("active")) return;
+
+        clearTimeout(letterTimer);
+        currentScreen = index;
+
+        screens.forEach((screen, screenIndex) => {
+          const isActive = screenIndex === index;
+          screen.hidden = !isActive;
+          screen.classList.toggle("active", isActive);
+        });
+
+        dots.forEach((dot, dotIndex) => {
+          const isCurrent = dotIndex === index;
+          dot.classList.toggle("is-current", isCurrent);
+          if (isCurrent) {
+            dot.setAttribute("aria-current", "step");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+
+        if (index === 3) prepareLetter();
+
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+
+        if (moveFocus) {
+          window.setTimeout(() => {
+            const heading = screens[index].querySelector("h1, h2");
+            if (heading) heading.focus({ preventScroll: true });
+          }, reduceMotion.matches ? 0 : 180);
+        }
+      }
+
+      document.querySelectorAll("[data-go]").forEach(button => {
+        button.addEventListener("click", () => {
+          goToScreen(Number(button.dataset.go));
+        });
+      });
+
+      function updateNoteStatus() {
+        if (openedNotes.size === 3) {
+          noteStatus.textContent = "All three, straight from my heart ♡";
+        } else {
+          noteStatus.textContent =
+            `${openedNotes.size} of 3 little truth${openedNotes.size === 1 ? "" : "s"} opened`;
+        }
+      }
+
+      notes.forEach((note, index) => {
+        note.addEventListener("click", () => {
+          const isOpen = note.classList.toggle("is-open");
+          note.setAttribute("aria-expanded", String(isOpen));
+
+          if (isOpen) {
+            const wasAlreadyOpened = openedNotes.has(index);
+            openedNotes.add(index);
+
+            const revealedMessage = note.querySelector(".note-message")
+              .textContent.replace(/\s+/g, " ").trim();
+            note.setAttribute("aria-label", `${revealedMessage} Tap to cover again.`);
+
+            if (!wasAlreadyOpened) {
+              const rect = note.getBoundingClientRect();
+              spawnHearts(rect.left + rect.width * 0.8, rect.top + rect.height / 2, 6);
+            }
+          } else {
+            const title = note.querySelector(".cover-title").textContent;
+            note.setAttribute("aria-label", `Reveal: ${title}`);
+          }
+
+          updateNoteStatus();
+
+          if (openedNotes.size === 3 && isOpen) {
+            spawnHearts(window.innerWidth / 2, window.innerHeight * 0.45, 12);
+          }
+        });
+      });
+
+      function closeLetter() {
+        clearTimeout(letterTimer);
+        letterCard.classList.remove("is-open");
+        letterCard.setAttribute("aria-hidden", "true");
+        unfoldLetter.hidden = false;
+      }
+
+      function openLetter() {
+        clearTimeout(letterTimer);
+        letterCard.classList.add("is-open");
+        letterCard.setAttribute("aria-hidden", "false");
+        unfoldLetter.hidden = true;
+      }
+
+      function prepareLetter() {
+        closeLetter();
+        letterTimer = window.setTimeout(openLetter, reduceMotion.matches ? 0 : 500);
+      }
+
+      unfoldLetter.addEventListener("click", openLetter);
+
+      replayLetter.addEventListener("click", () => {
+        closeLetter();
+        letterTimer = window.setTimeout(openLetter, reduceMotion.matches ? 0 : 400);
+      });
+
+      startOver.addEventListener("click", () => {
+        openedNotes.clear();
+        notes.forEach(note => {
+          note.classList.remove("is-open");
+          note.setAttribute("aria-expanded", "false");
+          const title = note.querySelector(".cover-title").textContent;
+          note.setAttribute("aria-label", `Reveal: ${title}`);
+        });
+        updateNoteStatus();
+        closeLetter();
+        goToScreen(0);
+      });
+
+      function spawnHearts(x, y, count = 8) {
+        if (reduceMotion.matches) return;
+
+        const colors = ["#d58fae", "#bda0d2", "#e4a9b8", "#9fcbbb"];
+
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement("span");
+          heart.className = "heart-particle";
+          heart.textContent = i % 3 === 0 ? "♡" : "♥";
+          heart.style.left = `${x + (Math.random() - 0.5) * 35}px`;
+          heart.style.top = `${y + (Math.random() - 0.5) * 25}px`;
+          heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+          heart.style.fontSize = `${14 + Math.random() * 14}px`;
+          heart.style.setProperty("--dx", `${(Math.random() - 0.5) * 190}px`);
+          heart.style.setProperty("--dy", `${-75 - Math.random() * 145}px`);
+          heart.style.setProperty("--rotation", `${(Math.random() - 0.5) * 80}deg`);
+          heart.style.animationDelay = `${Math.random() * 0.16}s`;
+          heartLayer.appendChild(heart);
+          window.setTimeout(() => heart.remove(), 1700);
+        }
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("show");
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3200);
+      }
+
+      hugButton.addEventListener("click", () => {
+        spawnHearts(window.innerWidth / 2, window.innerHeight * 0.58, 20);
+        showToast("A warm, gentle hug is on its way to you ♡");
+      });
+
+      function updateMusicUI(isPlaying) {
+        musicToggle.setAttribute("aria-pressed", String(isPlaying));
+        musicToggle.setAttribute(
+          "aria-label",
+          isPlaying ? "Turn background music off" : "Turn background music on"
+        );
+        musicLabel.textContent = isPlaying ? "Music on" : "Music off";
+      }
+
+      musicToggle.addEventListener("click", async () => {
+        if (!music.paused) {
+          music.pause();
+          return;
+        }
+
+        try {
+          await music.play();
+          showToast("A little melody, just for you ♫");
+        } catch (error) {
+          updateMusicUI(false);
+          showToast("Add your music URL in the audio source to enable the melody.");
+        }
+      });
+
+      music.addEventListener("play", () => updateMusicUI(true));
+      music.addEventListener("pause", () => updateMusicUI(false));
+      music.addEventListener("error", () => updateMusicUI(false));
+    })();
+  </script>
+</body>
+</html>
